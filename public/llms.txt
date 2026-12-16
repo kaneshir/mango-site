@@ -1,35 +1,33 @@
-# Derek Kaneshiro
+# Mango Software
 
-> Personal site of Derek Kaneshiro, an AI-native product engineer. Builds products end to end
-> with AI in every phase: two full-stack products launched as a single engineer, the open-source
-> AI evaluation framework Synthetic Test Fabric, and ten years owning a HIPAA-regulated clinical
-> platform serving 500,000+ patients.
+> Practical AI consulting. No tech team required. Mango Software learns how a business runs,
+> finds where AI would actually help, and builds it with the team.
 
-## About
+## Where we help
 
-Derek Kaneshiro is an AI-native product engineer based in Hillsboro, Oregon. As a single
-engineer he built and launched two full-stack products, BlueSkil and Redy, each with a mobile
-app, a web app, an API, a CLI and an MCP server. Narrow AI agents handle the recurring work
-(tests, code review, schema validation, deploy gating), architecture lives in versioned context
-files reviewed like code, and every deploy is gated on measured behavior.
+- Pulling details out of invoices, forms, contracts and applications, ready for someone to check
+- Moving information between email, spreadsheets and existing systems
+- Drafting replies to customers and staff from a business's own policies and records
+- Gathering numbers and drafting reports for review
+- Setting rules for what staff can safely share with AI tools
 
-Before this he spent ten years as principal engineer on the platform behind Zimmer Biomet's
-orthopedic recovery products — a HIPAA-regulated system serving 500,000+ patients — building
-the rules engine behind every patient's daily care plan and leading the R&D that carried the
-first LLM prototypes through security and risk review.
+## How it works
 
-He is looking for a product-engineer role, full-time or a scoped engagement, on a small team
-that builds with AI in how the work gets done.
+1. Look at how the business works today
+2. Write a short, plain plan, including where AI isn't the answer
+3. Build one thing first and test it on real work
+4. Hand it over with training and documentation
 
-## Work
+## What we've built
 
-- BlueSkil — career platform matching skilled workers with verified employers; explainable
-  AI matching and an MCP connection to Claude and ChatGPT. Publicly released. https://blueskil.com
-- Redy — supplier-evidence workflow for EU Digital Product Passports. Publicly released.
-  https://redy.co
-- Synthetic Test Fabric — open-source evaluation framework for AI-built software (MIT, on NPM).
-  Ships fab-mcp, an MCP server. https://github.com/kaneshir/synthetic-test-fabric
-- Toknize — in active development.
+- BlueSkil: an app for hiring and running jobs in the skilled trades. https://blueskil.com
+- Redy: collects and checks the supplier records behind EU product passports. https://redy.co
+
+## Who you'll work with
+
+Derek Kaneshiro leads Mango Software and works with clients directly. Derek spent ten years as
+principal engineer on Zimmer Biomet's patient-recovery platform, which serves more than 500,000
+patients. Based in Hillsboro, Oregon, and working remotely with businesses across the US.
 
 ## Contact
 

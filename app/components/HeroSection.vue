@@ -1,73 +1,48 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const fields = [
+  { label: 'Supplier', value: 'Northside Office Supply' },
+  { label: 'Invoice', value: '20418' },
+  { label: 'Due', value: 'March 14' },
+]
 </script>
 
 <template>
-  <section class="min-h-[80vh] flex items-center justify-center relative pt-20">
-    <!-- Background gradient orbs -->
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute -top-40 -right-40 w-96 h-96 bg-mango-orange/20 rounded-full blur-3xl"></div>
-      <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-mango-green/20 rounded-full blur-3xl"></div>
-    </div>
-
-    <div class="max-w-7xl mx-auto px-6 py-12 relative z-10">
-      <div class="text-center max-w-4xl mx-auto">
-        <!-- Logo -->
-        <div class="mb-6">
-        </div>
-
-        <!-- Headline -->
-        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 text-balance">
-          <span class="gradient-text">{{ t('hero.title1') }}</span>
-          <br />
-          <span class="text-slate-800 dark:text-white">{{ t('hero.title2') }}</span>
-        </h1>
-
-        <!-- Subhead -->
-        <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-4 max-w-2xl mx-auto text-balance">
-          {{ t('hero.subtitle') }}
-        </p>
-        <p class="text-lg text-slate-500 dark:text-slate-400 mb-10 max-w-2xl mx-auto text-balance">
-          {{ t('hero.subtitle2') }}
-        </p>
-
-        <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="#portfolio" class="btn-primary">
-            {{ t('hero.seeWork') }}
-          </a>
-          <a href="https://github.com/kaneshir/synthetic-test-fabric" target="_blank" rel="noopener" class="btn-secondary">
-            {{ t('hero.cta') }}
-          </a>
-        </div>
-
-        <!-- Stats -->
-        <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6">
-          <div class="text-center">
-            <div class="text-3xl md:text-4xl font-bold gradient-text">2</div>
-            <div class="text-slate-500 dark:text-slate-400 text-sm mt-1">{{ t('hero.stats.products') }}</div>
-          </div>
-          <div class="text-center">
-            <div class="text-3xl md:text-4xl font-bold gradient-text">1</div>
-            <div class="text-slate-500 dark:text-slate-400 text-sm mt-1">{{ t('hero.stats.oss') }}</div>
-          </div>
-          <div class="text-center">
-            <div class="text-3xl md:text-4xl font-bold gradient-text">10</div>
-            <div class="text-slate-500 dark:text-slate-400 text-sm mt-1">{{ t('hero.stats.years') }}</div>
-          </div>
-          <div class="text-center">
-            <div class="text-3xl md:text-4xl font-bold gradient-text">500K+</div>
-            <div class="text-slate-500 dark:text-slate-400 text-sm mt-1">{{ t('hero.stats.patients') }}</div>
-          </div>
-        </div>
+  <section class="wrap grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+    <div>
+      <h1 class="text-[2.6rem] font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+        Practical AI consulting. <span class="gradient-text block w-fit">No tech team required.</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-xl leading-relaxed text-muted">
+        We learn how your business runs, find where AI would actually help, and build it with your team.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="#contact" class="btn-primary">Talk to Derek</a>
+        <a href="#work" class="text-link">See what we've built</a>
       </div>
     </div>
 
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-      <svg class="w-6 h-6 text-slate-400 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-      </svg>
-    </div>
+    <!-- Illustration: what a finished back-office tool hands to a person -->
+    <figure>
+      <div class="glow-card p-6 sm:p-8">
+        <p class="text-lg font-semibold">Invoice ready to check</p>
+        <dl class="mt-4 divide-y divide-line">
+          <div v-for="field in fields" :key="field.label" class="flex justify-between gap-4 py-3">
+            <dt class="text-muted">{{ field.label }}</dt>
+            <dd class="text-right font-medium">{{ field.value }}</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-3">
+            <dt class="text-muted">Total</dt>
+            <dd class="text-right font-medium">$1,284.00</dd>
+          </div>
+        </dl>
+        <p class="mt-3 rounded-lg bg-mango-orange/10 px-4 py-3 text-[0.95rem] leading-snug">
+          <strong class="font-semibold text-accent">Needs a look:</strong>
+          the purchase order says $1,248.00.
+        </p>
+      </div>
+      <figcaption class="mt-7 text-[0.95rem] leading-snug text-muted">
+        An example: AI reads the invoice and flags what doesn't match. A person decides what to do.
+      </figcaption>
+    </figure>
   </section>
 </template>

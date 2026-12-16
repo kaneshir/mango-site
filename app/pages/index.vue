@@ -3,8 +3,11 @@
     <AppHeader />
     <main>
       <HeroSection />
+      <HelpSection />
+      <ProcessSection />
+      <DataSection />
+      <WorkSection />
       <AboutSection />
-      <PortfolioSection />
       <ContactSection />
     </main>
     <AppFooter />
