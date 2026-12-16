@@ -49,6 +49,8 @@ export default defineNuxtConfig({
         { name: 'twitter:description', content: description },
         { name: 'twitter:image', content: `${url}/og-image.png` },
 
+        // The site has its own dark mode; Dark Reader recolors the buttons unreadably
+        { name: 'darkreader-lock', content: 'true' },
         { name: 'theme-color', content: '#F77F00' },
         { name: 'apple-mobile-web-app-title', content: 'Mango Software' },
       ],

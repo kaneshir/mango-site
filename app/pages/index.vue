@@ -3,7 +3,6 @@
     <AppHeader />
     <main>
       <HeroSection />
-      <HelpSection />
       <ProcessSection />
       <DataSection />
       <WorkSection />

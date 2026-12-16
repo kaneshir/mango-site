@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const navLinks = [
-  { name: 'Where we help', href: '#help' },
   { name: 'How it works', href: '#process' },
   { name: 'Our work', href: '#work' },
   { name: 'About', href: '#about' },

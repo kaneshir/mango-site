@@ -5,6 +5,13 @@ const form = reactive({
   message: '',
 })
 
+// Start the message with the picked topic, but never overwrite what someone typed
+const contactTopic = useContactTopic()
+const starter = (topic: string) => `${topic}. `
+watch(contactTopic, (topic, previous) => {
+  if (!form.message || form.message === starter(previous)) form.message = starter(topic)
+})
+
 const isSubmitting = ref(false)
 const isSubmitted = ref(false)
 const hasError = ref(false)
