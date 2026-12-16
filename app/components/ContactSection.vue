@@ -1,19 +1,24 @@
 <script setup lang="ts">
-const { t } = useI18n()
-
 const form = reactive({
   name: '',
   email: '',
   message: '',
 })
 
+// Start the message with the picked topic, but never overwrite what someone typed
+const contactTopic = useContactTopic()
+const starter = (topic: string) => `${topic}. `
+watch(contactTopic, (topic, previous) => {
+  if (!form.message || form.message === starter(previous)) form.message = starter(topic)
+})
+
 const isSubmitting = ref(false)
 const isSubmitted = ref(false)
-const error = ref('')
+const hasError = ref(false)
 
 async function handleSubmit() {
   isSubmitting.value = true
-  error.value = ''
+  hasError.value = false
 
   try {
     const response = await fetch('https://formspree.io/f/mrepvpnq', {
@@ -28,16 +33,11 @@ async function handleSubmit() {
       }),
     })
 
-    if (response.ok) {
-      isSubmitted.value = true
-      form.name = ''
-      form.email = ''
-      form.message = ''
-    } else {
-      throw new Error('Failed to send message')
-    }
-  } catch (e) {
-    error.value = t('contact.error')
+    if (!response.ok) throw new Error('Failed to send message')
+
+    isSubmitted.value = true
+  } catch {
+    hasError.value = true
   } finally {
     isSubmitting.value = false
   }
@@ -45,98 +45,48 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <section id="contact" class="py-24 relative">
-    <!-- Background accent -->
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute bottom-0 right-0 w-96 h-96 bg-mango-green/10 rounded-full blur-3xl"></div>
-    </div>
-
-    <div class="max-w-3xl mx-auto px-6 relative z-10">
-      <!-- Section Header -->
-      <div class="text-center mb-12">
-        <h2 class="text-4xl md:text-5xl font-bold mb-6 text-slate-800 dark:text-white">
-          {{ t('contact.title') }} <span v-if="t('contact.titleHighlight')" class="gradient-text">{{ t('contact.titleHighlight') }}</span>
-        </h2>
-        <p class="text-slate-500 dark:text-slate-400 text-lg">
-          {{ t('contact.subtitle') }}
+  <section id="contact" class="section border-t border-line">
+    <div class="wrap grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="section-title">Tell us what's slowing you down</h2>
+        <p class="mt-5 max-w-md text-xl leading-relaxed text-muted">
+          A few sentences is plenty. Derek will reply, and if AI isn't the right fit, he'll say so.
+        </p>
+        <p class="mt-6 text-lg">
+          Prefer email?
+          <a href="mailto:derek@mangosoft.co" class="text-link">derek@mangosoft.co</a>
         </p>
       </div>
 
-      <!-- Success Message -->
-      <div v-if="isSubmitted" class="bg-white/80 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl p-8 text-center">
-        <div class="w-16 h-16 bg-mango-green/20 rounded-full flex items-center justify-center mx-auto mb-4">
-          <svg class="w-8 h-8 text-mango-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-          </svg>
+      <div aria-live="polite">
+        <div v-if="isSubmitted" class="rounded-2xl border border-line bg-surface p-8">
+          <p class="text-xl font-semibold">Message sent</p>
+          <p class="mt-2 text-lg">Thanks. Derek will get back to you by email.</p>
         </div>
-        <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-2">{{ t('contact.success') }}</h3>
-        <p class="text-slate-500 dark:text-slate-400">{{ t('contact.successSub') }}</p>
-      </div>
 
-      <!-- Contact Form -->
-      <form v-else class="bg-white/80 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl p-8" @submit.prevent="handleSubmit">
-        <div class="space-y-6">
-          <!-- Name -->
+        <form v-else class="space-y-5" @submit.prevent="handleSubmit">
           <div>
-            <label for="name" class="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-2">{{ t('contact.name') }}</label>
-            <input
-              id="name"
-              v-model="form.name"
-              type="text"
-              required
-              class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-mango-orange transition-colors duration-200"
-              :placeholder="t('contact.namePlaceholder')"
-            />
+            <label for="name" class="mb-2 block font-medium">Name</label>
+            <input id="name" v-model="form.name" type="text" autocomplete="name" required class="field" />
           </div>
-
-          <!-- Email -->
           <div>
-            <label for="email" class="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-2">{{ t('contact.email') }}</label>
-            <input
-              id="email"
-              v-model="form.email"
-              type="email"
-              required
-              class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-mango-orange transition-colors duration-200"
-              :placeholder="t('contact.emailPlaceholder')"
-            />
+            <label for="email" class="mb-2 block font-medium">Email</label>
+            <input id="email" v-model="form.email" type="email" autocomplete="email" required class="field" />
           </div>
-
-          <!-- Message -->
           <div>
-            <label for="message" class="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-2">{{ t('contact.message') }}</label>
-            <textarea
-              id="message"
-              v-model="form.message"
-              rows="5"
-              required
-              class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-mango-orange transition-colors duration-200 resize-none"
-              :placeholder="t('contact.messagePlaceholder')"
-            ></textarea>
+            <label for="message" class="mb-2 block font-medium">What's taking up your team's time?</label>
+            <textarea id="message" v-model="form.message" rows="5" required class="field"></textarea>
           </div>
 
-          <!-- Error -->
-          <div v-if="error" class="text-red-400 text-sm">
-            {{ error }}
-          </div>
+          <p v-if="hasError" class="font-medium text-red-700 dark:text-red-400">
+            Your message didn't send. Please email derek@mangosoft.co instead.
+          </p>
 
-          <!-- Submit -->
-          <button
-            type="submit"
-            :disabled="isSubmitting"
-            class="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <span v-if="isSubmitting">{{ t('contact.sending') }}</span>
-            <span v-else>{{ t('contact.send') }}</span>
+          <button type="submit" :disabled="isSubmitting" class="btn-primary disabled:cursor-not-allowed disabled:opacity-60">
+            {{ isSubmitting ? 'Sending...' : 'Send message' }}
           </button>
-        </div>
-
-        <!-- Direct email fallback -->
-        <p class="text-center text-slate-500 dark:text-slate-500 text-sm mt-6">
-          {{ t('contact.directEmail') }}
-          <a href="mailto:derek@mangosoft.co" class="text-mango-orange hover:underline">derek@mangosoft.co</a>
-        </p>
-      </form>
+        </form>
+      </div>
     </div>
   </section>
 </template>

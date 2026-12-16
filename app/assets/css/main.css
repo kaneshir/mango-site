@@ -3,49 +3,105 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --page: 247 246 243;
+    --surface: 255 255 255;
+    --ink: 30 41 59;
+    --muted: 71 85 105;
+    --line: 221 217 209;
+    --accent: 173 79 0;
+    --field-line: 120 130 146;
+    --headline: linear-gradient(90deg, #D95400 0%, #C77700 50%, #1F7A70 100%);
+  }
+
+  .dark {
+    --page: 2 6 23;
+    --surface: 13 20 38;
+    --ink: 255 255 255;
+    --muted: 176 187 204;
+    --line: 34 45 67;
+    --accent: 255 152 43;
+    --field-line: 100 116 139;
+    --headline: linear-gradient(90deg, #F77F00 0%, #FCBF49 50%, #2A9D8F 100%);
+    color-scheme: dark;
+  }
+
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply antialiased;
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @layer components {
+  /* Mango glow: warm top right, green on the left, fading out on its own */
+  .page-glow {
+    background:
+      radial-gradient(44rem 34rem at 100% 0, rgb(247 127 0 / 0.17), transparent 70%) no-repeat,
+      radial-gradient(40rem 36rem at 0 42rem, rgb(42 157 143 / 0.16), transparent 70%) no-repeat;
+  }
+
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-6;
+  }
+
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold tracking-tight md:text-4xl;
+  }
+
   .gradient-text {
-    background-image: linear-gradient(90deg, #F77F00 0%, #FCBF49 50%, #2A9D8F 100%);
+    background-image: var(--headline);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Card with a soft mango gradient behind it */
+  .glow-card {
+    @apply relative rounded-2xl border border-line bg-surface;
+  }
+
+  .glow-card::before {
+    content: '';
+    @apply absolute -inset-1 -z-10 rounded-[1.25rem] bg-mango-gradient opacity-40 blur-lg;
   }
 
   .btn-primary {
-    @apply px-8 py-4 bg-mango-gradient rounded-full font-semibold text-white
-           hover:opacity-90 transition-all duration-300 hover:scale-105
-           shadow-lg shadow-mango-orange/25;
+    @apply inline-flex items-center justify-center whitespace-nowrap rounded-full bg-mango-sunrise px-7 py-3.5
+           font-semibold text-mango-dark transition hover:brightness-110;
   }
 
-  .btn-secondary {
-    @apply px-8 py-4 border-2 border-mango-orange rounded-full font-semibold
-           text-mango-orange hover:bg-mango-orange hover:text-white
-           transition-all duration-300;
+  .text-link {
+    @apply font-semibold text-accent underline decoration-accent/40 underline-offset-4
+           transition-colors hover:decoration-accent;
   }
 
-  .card {
-    @apply bg-slate-900/50 backdrop-blur-sm border border-slate-800
-           rounded-2xl p-8 hover:border-mango-orange/50 transition-all duration-300;
-  }
-
-  .section-heading {
-    @apply text-4xl md:text-5xl font-bold mb-6;
+  .field {
+    @apply w-full rounded-lg border bg-surface px-4 py-3 text-ink;
+    border-color: rgb(var(--field-line));
   }
 }
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
